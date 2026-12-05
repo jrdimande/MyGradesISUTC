@@ -1,0 +1,7 @@
+mygrades.db
+mygrades.db-shm
+mygrades.db-wal
+__pycache__/
+build/
+dist/
+*.spec.bak

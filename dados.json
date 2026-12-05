@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Análise",
+    "code": "",
+    "assessments": [
+      {
+        "Type": "Mini-Tese",
+        "points": 10.0
+      },
+      {
+        "Type": "Mt",
+        "points": 1.0
+      }
+    ],
+    "max_points": 20.0,
+    "materials": []
+  },
+  {
+    "name": "Compiladores",
+    "code": "",
+    "assessments": [
+      {
+        "Type": "Teste",
+        "points": 100.0
+      }
+    ],
+    "max_points": 800.0,
+    "materials": []
+  }
+]

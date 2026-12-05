@@ -1,44 +1,46 @@
-# 🎓 MyGradesISUTC 
+# MyGradesISUTC
 
-Este é um aplicativo desktop criado com Python e Tkinter que permite aos estudantes  registarem as suas cadeiras, inserirem notas das avaliações e verificarem automaticamente se já atingiram a nota mínima para obter 50% da provisória máxima .
+Aplicação desktop em Python e Tkinter para gerir cadeiras, avaliações, fichas e desempenho académico numa única janela.
 
-## 📌 Funcionalidades
+## Funcionalidades
 
-- ✅ Adicionar cadeiras com sua pontuação máxima  
-- ✏️ Inserir avaliações (Tipo e pontuação) 
-- 📊 Calcular média provisória
-- 🔍 Verificar se atingiste a provisória mínima 
-- 📈 Visualização gráfica do desempenho  
-- 💾 Armazenamento local em ficheiro `.json`
+- Criar uma conta local no primeiro arranque e proteger os arranques seguintes com senha.
+- Guardar a senha como hash com salt na base de dados local, nunca em texto simples.
+- Criar, consultar, editar e apagar cadeiras, com nome, código e pontuação máxima.
+- Cada cadeira tem uma escala própria de 800 pontos acumulados.
+- Registar, editar e apagar avaliações dos tipos Mini Teste, Teste, Trabalho Laboratorial, Trabalho de investigação, Projecto final ou Opcional.
+- Registar qualquer pontuação nas avaliações; os pontos acumulados são convertidos para uma nota provisória de 0 a 20, limitada a 20.
+- Consultar um painel de desempenho por cadeira e indicadores gerais.
+- Carregar documentos para cada cadeira, abrir ou remover anexos.
+- Guardar cadeiras, avaliações e anexos numa base de dados SQLite local (`mygrades.db`); os documentos carregados ficam em `data/materiais/`.
+- Importar automaticamente os registos de `dados.json` na primeira execução com a base de dados nova, sem apagar o ficheiro antigo.
 
-## 🖼️ Interface
+## Executar
 
-A interface é intuitiva, com botões . Tudo foi pensado para facilitar a usabilidade para qualquer estudante.
+Na raiz do repositório, com Python 3 instalado:
 
-## 🚀 Como executar
-
-1. Certifica-te de ter o Python instalado  
-2. Clona o repositórioo
 ```bash
-git clone https://github.com/seu-usuario/MyGradesISUTC.git
-cd MyGradesISUTC/src
-pip install -r requirements.txt
-cd src/views
-python main.py
-````
-## 📸 Capturas de Tela
+python -m src.views.main
+```
 
-Interface principal do MyGradesISUTC, onde podes gerir as cadeiras, adicionar avaliações e visualizar gráficos de desempenho.
+O programa usa Tkinter e SQLite, incluídos na maioria das instalações de Python.
 
-![Interface Principal](src/assets/ui.png)
+## Criar executáveis
 
-## 🤝 Contribuição
+Os executáveis incluem os recursos visuais da pasta `src/assets`. A base SQLite e
+os documentos do utilizador são criados e guardados numa pasta gravável do sistema:
+`%LOCALAPPDATA%/MyGradesISUTC` no Windows e `~/.local/share/MyGradesISUTC` no Linux.
+Estes dados não são incorporados no executável.
+Para continuar com a base de dados já existente, copie `mygrades.db` e a pasta
+`data/materiais/` para essa pasta antes da primeira abertura. Também é possível
+colocar `dados.json` nessa pasta para a importação inicial.
 
-Contribuições são bem-vindas! Por favor, envie um pull request com suas melhorias.  
+Os builds devem ser feitos no sistema operativo de destino:
 
-## 📄 Licença
+- Linux: `bash build_linux.sh` (gera `dist/MyGradesISUTC`).
+- Windows: executar `build_windows.bat` (gera `dist\MyGradesISUTC.exe`).
 
-Este projeto está licenciado sob a licença MIT. 
-
-
-
+O workflow GitHub Actions `Build desktop executables` também pode ser iniciado
+manualmente ou por uma tag `v*`; publica os executáveis como artefactos separados
+para Windows e Linux. PyInstaller não cria um executável Windows nativo a partir
+de Linux.
