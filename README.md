@@ -44,3 +44,7 @@ O workflow GitHub Actions `Build desktop executables` também pode ser iniciado
 manualmente ou por uma tag `v*`; publica os executáveis como artefactos separados
 para Windows e Linux. PyInstaller não cria um executável Windows nativo a partir
 de Linux.
+
+No Linux, depois do build, execute `bash install_linux.sh` para instalar o
+aplicativo e criar um ícone no menu de aplicações e, quando existir, no Ambiente
+de trabalho. O atalho é instalado apenas para o utilizador atual.
